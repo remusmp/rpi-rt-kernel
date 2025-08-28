@@ -70,5 +70,15 @@ build:
 custom:
 	docker run --rm --privileged -it rpi-rt-linux bash
 
+# Extract relevant files for update of existing system.
+kernel_zips:
+	docker images | grep rpi-rt-linux >/dev/null || ( echo "Build image before running this target." && exit 1)
+	docker rm -f tmp-rpi-rt-linux || true
+	docker run -dit --name tmp-rpi-rt-linux rpi-rt-linux
+	docker cp bundle_firmware_and_modules.sh tmp-rpi-rt-linux:/raspios/.
+	docker exec --privileged tmp-rpi-rt-linux /raspios/bundle_firmware_and_modules.sh
+	docker cp tmp-rpi-rt-linux:/raspios/kernel_zips ./
+	docker rm -f tmp-rpi-rt-linux
+
 clean:
 	rm -fr build

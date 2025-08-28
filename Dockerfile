@@ -1,8 +1,8 @@
 FROM ubuntu:24.04
 
-ENV LINUX_KERNEL_VERSION=6.6
-ENV LINUX_KERNEL_BRANCH=stable_20240529
-ENV LINUX_KERNEL_RT_PATCH=patch-6.6.30-rt30
+ENV LINUX_KERNEL_VERSION=6.12
+ENV LINUX_KERNEL_BRANCH=stable_20250702
+ENV LINUX_KERNEL_RT_PATCH=patch-6.12.43-rt12
 
 ENV TZ=Europe/Copenhagen
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
