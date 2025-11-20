@@ -27,10 +27,10 @@ elif [ "$ARCH" = "arm" ]; then
     cp /rpi-kernel/linux/arch/arm/boot/dts/overlays/README /raspios/mnt/boot/firmware/overlays/
 fi
 
-echo "kernel=${KERNEL}_rt.img" >> /raspios/config.txt
-cp /raspios/config.txt /raspios/mnt/boot/firmware/
-cp /raspios/userconf /raspios/mnt/boot/firmware/
-touch /raspios/mnt/boot/firmware/ssh
+echo "kernel=${KERNEL}_rt.img" >> /raspios/mnt/boot/firmware/config.txt
+
+# https://wiki.linuxfoundation.org/realtime/documentation/known_limitations
+echo -n ' dwc_otg.fiq_enable=0 dwc_otg.fiq_fsm_enable=0' >> /raspios/mnt/boot/firmware/cmdline.txt
 
 umount /raspios/mnt/disk
 umount /raspios/mnt/boot/firmware
