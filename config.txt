@@ -1,18 +1,5 @@
-# Known issues
-# Disable USB FIQ support for Pi0, Pi2, Pi3
-# https://wiki.linuxfoundation.org/realtime/documentation/known_limitations
-
 [pi0]
-dwc_otg.fiq_enable=0
-dwc_otg.fiq_fsm_enable=0
 auto_initramfs=1
 
-[pi2]
-dwc_otg.fiq_enable=0
-dwc_otg.fiq_fsm_enable=0
-
-[pi3]
-dwc_otg.fiq_enable=0
-dwc_otg.fiq_fsm_enable=0
-
 [all]
+
